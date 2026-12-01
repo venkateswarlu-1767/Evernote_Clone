@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}<header class="topbar">
+    <div>
+        <p class="eyebrow">PLANNER</p>
+        <h1>Calendar</h1>
+        <p class="muted">Your note reminders by date.</p>
+    </div>
+</header>
+<div id="calendar-app" class="calendar" data-events='{{ reminders|map(attribute="reminder_at")|list|tojson }}'></div>
+<div class="list">{% for item in reminders %}<a class="list-row" href="{{ url_for('editor',note_id=item.id) }}"><b>{{
+            item.title }}</b><span>{{ item.reminder_at }}</span></a>{% else %}<p class="empty">No reminders scheduled.
+    </p>{% endfor %}</div>{% endblock %}{% block scripts %}
+<script src="{{ url_for('static',filename='js/calendar.js') }}"></script>{% endblock %}

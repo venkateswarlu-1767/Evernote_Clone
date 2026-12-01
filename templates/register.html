@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Register - Evernote{% endblock %}
+{% block auth_content %}
+<section class="auth-card">
+    <a class="logo" href="{{ url_for('index') }}">evernote<span>.</span></a>
+    <h1>Create Account</h1>
+    <p class="muted">Register for your Evernote workspace.</p>
+    <form method="POST" action="{{ url_for('register') }}">
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter username" required autocomplete="username">
+        <label>Gmail</label>
+        <input type="email" name="email" placeholder="example@gmail.com" required>
+        <label>Mobile Number</label>
+        <input type="tel" name="mobile" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10"
+            required>
+        <label>Password</label>
+        <div style="position:relative;">
+            <input type="password" name="password" id="register_password"
+                placeholder="Create password (minimum 8 characters)" minlength="8" required style="width:100%;">
+            <button type="button" onclick="togglePassword('register_password','register_eye')"
+                style="position:absolute;right:8px;top:6px;width:auto;padding:6px 10px;"><span
+                    id="register_eye">Show</span></button>
+        </div>
+        <label>Re-enter Password</label>
+        <div style="position:relative;">
+            <input type="password" name="confirm_password" id="confirm_password" placeholder="Confirm password"
+                minlength="8" required style="width:100%;">
+            <button type="button" onclick="togglePassword('confirm_password','confirm_eye')"
+                style="position:absolute;right:8px;top:6px;width:auto;padding:6px 10px;"><span
+                    id="confirm_eye">Show</span></button>
+        </div>
+        <button type="submit" class="btn primary full">Register</button>
+    </form>
+    <p class="muted center">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+</section>
+<script>
+    function togglePassword(inputId, eyeId) {
+        const input = document.getElementById(inputId);
+        const eye = document.getElementById(eyeId);
+        if (input.type === 'password') { input.type = 'text'; eye.textContent = 'Hide'; }
+        else { input.type = 'password'; eye.textContent = 'Show'; }
+    }
+    document.querySelector('form').addEventListener('submit', function (event) {
+        const password = document.getElementById('register_password').value;
+        const confirmPassword = document.getElementById('confirm_password').value;
+        if (password !== confirmPassword) { event.preventDefault(); alert('Passwords do not match!'); }
+    });
+</script>
+{% endblock %}

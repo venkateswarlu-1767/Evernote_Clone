@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}<header class="topbar">
+    <div>
+        <p class="eyebrow">START FASTER</p>
+        <h1>Templates</h1>
+        <p class="muted">Choose a structure for your next note.</p>
+    </div>
+</header>
+<div class="note-grid">{% for title,body in templates %}<article class="note-card">
+        <h2>{{ title }}</h2>
+        <p class="muted">Ready-made note structure.</p>
+        <form method="post" action="{{ url_for('create_from_template') }}"><input type="hidden" name="title"
+                value="{{ title }}"><input type="hidden" name="content" value="{{ body }}"><button
+                class="btn primary">Use template</button></form>
+    </article>{% endfor %}</div>{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% block content %}
+<header class="topbar">
+    <div>
+        <p class="eyebrow">YOUR WORKSPACE</p>
+        <h1>{% if view=='trash' %}Trash{% elif view=='archive' %}Archive{% elif view=='favorites' %}Favorites{% elif
+            view=='pinned' %}Pinned notes{% else %}All notes{% endif %}</h1>
+        <p class="muted">Capture it. Organize it. Find it later.</p>
+    </div><a class="btn primary" href="{{ url_for('new_note') }}">＋ New note</a>
+</header>
+<div class="stats">
+    <div class="stat"><small>Active notes</small><b>{{ stats.notes }}</b></div>
+    <div class="stat"><small>Open tasks</small><b>{{ stats.tasks }}</b></div>
+    <div class="stat"><small>Reminders</small><b>{{ stats.reminders }}</b></div>
+</div>
+<form class="search" method="get"><input name="q" value="{{ q }}" placeholder="Search titles, content and tags"><button
+        class="btn">Search</button></form>
+<div class="note-grid">{% for note in notes %}<article class="note-card">
+        <div class="note-meta">{{ note.tags or 'UNTAGGED' }} {% if note.pinned %}📌{% endif %}</div>
+        <h3><a href="{{ url_for('editor',note_id=note.id) }}">{{ note.title }}</a></h3>
+        <p class="preview">{{ note.content|striptags|truncate(150) }}</p><small class="muted">Updated {{ note.updated_at
+            }}</small>
+        <div class="actions">
+            {% if view=='trash' %}<form method="post" action="{{ url_for('restore_note',note_id=note.id) }}"><button
+                    class="mini">Restore</button></form>
+            <form method="post" action="{{ url_for('delete_note',note_id=note.id) }}"
+                onsubmit="return confirm('Delete forever?')"><button class="mini danger">Delete forever</button></form>
+            {% else %}<a class="mini" href="{{ url_for('editor',note_id=note.id) }}">Open</a>{% for action in
+            ['favorite','pinned','archived'] %}<form method="post"
+                action="{{ url_for('note_action',note_id=note.id,action=action) }}"><button class="mini">{{ action|title
+                    }}</button></form>{% endfor %}<form method="post"
+                action="{{ url_for('trash_note',note_id=note.id) }}"><button class="mini danger">Trash</button></form>{%
+            endif %}
+        </div>
+    </article>{% else %}<div class="empty">
+        <h2>No notes found</h2>
+        <p>Create your first note or change your search.</p><a class="btn primary"
+            href="{{ url_for('new_note') }}">Create note</a>
+    </div>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}<header class="topbar">
+    <div>
+        <p class="eyebrow">PRODUCTIVITY</p>
+        <h1>Reminders</h1>
+    </div>
+</header>
+<div class="list">{% for item in reminders %}<a class="list-row" href="{{ url_for('editor',note_id=item.id) }}"><b>{{
+            item.title }}</b><span>{{ item.reminder_at }}</span></a>{% else %}<p class="empty">No reminders set. Add one
+        from a note.</p>{% endfor %}</div>{% endblock %}

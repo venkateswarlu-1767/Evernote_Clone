@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block content %}<header class="topbar">
+        <div>
+                <p class="eyebrow">PRODUCTIVITY</p>
+                <h1>Tasks</h1>
+        </div>
+</header>
+<form method="post" class="inline-form"><input name="title" placeholder="Add a task..." required><input type="date"
+                name="due_date"><button class="btn primary">Add task</button></form>
+<div class="list">{% for task in tasks %}<div class="list-row">
+                <div class="{{ 'done' if task.completed else '' }}"><b>{{ task.title }}</b><small>{{ task.due_date or
+                                'No due
+                                date' }}</small></div>
+                <div class="actions">
+                        <form method="post" action="{{ url_for('toggle_task',task_id=task.id) }}"><button class="btn">{{
+                                        'Reopen' if
+                                        task.completed else 'Complete' }}</button></form>
+                        <form method="post" action="{{ url_for('remove_task',task_id=task.id) }}"><button
+                                        class="btn danger">Delete</button></form>
+                </div>
+        </div>{% else %}<p class="empty">No tasks added.</p>{% endfor %}</div>{% endblock %}

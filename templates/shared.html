@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+{% if public_note %}<article class="shared-note">
+    <p class="eyebrow">PUBLIC · READ ONLY</p>
+    <h1>{{ public_note.title }}</h1>
+    <div class="shared-content">{{ public_note.content|safe }}</div><small class="muted">Updated {{
+        public_note.updated_at }}</small>
+</article>
+{% else %}<header class="topbar">
+    <div>
+        <p class="eyebrow">COLLABORATION</p>
+        <h1>Shared notes</h1>
+    </div>
+</header>
+<div class="list">{% for note in notes %}<div class="list-row"><b>{{ note.title }}</b><a
+            href="{{ url_for('public_note',token=note.share_token) }}">Open share link</a></div>{% else %}<p
+        class="empty">You have not created any share links.</p>{% endfor %}</div>{% endif %}
+{% endblock %}

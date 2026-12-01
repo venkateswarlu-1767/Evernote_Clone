@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}<header class="topbar">
+    <div>
+        <p class="eyebrow">ACCOUNT</p>
+        <h1>Profile</h1>
+    </div>
+</header>
+<section class="form-card">
+    <form method="post"><label>Name</label><input name="name" value="{{ user.name }}"
+            required><label>Email</label><input value="{{ user.email }}" disabled><label>Joined</label><input
+            value="{{ user.created_at }}" disabled><button class="btn primary">Update profile</button></form>
+</section>{% endblock %}

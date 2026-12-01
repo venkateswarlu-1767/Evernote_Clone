@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Login - Evernote{% endblock %}
+{% block auth_content %}
+<section class="auth-card">
+    <a class="logo" href="{{ url_for('index') }}">evernote<span>.</span></a>
+    <h1>Welcome back</h1>
+    <p class="muted">Sign in to your workspace.</p>
+    <form method="POST" action="{{ url_for('login') }}">
+        <label>Username or Gmail</label>
+        <input type="text" name="username" placeholder="Enter username or Gmail" required autocomplete="username">
+        <label>Password</label>
+        <div style="position:relative;">
+            <input type="password" id="login_password" name="password" placeholder="Enter password" required
+                autocomplete="current-password" style="width:100%;">
+            <button type="button" onclick="togglePassword('login_password','login_eye')"
+                style="position:absolute;right:8px;top:6px;width:auto;padding:6px 10px;"> <span
+                    id="login_eye">Show</span> </button>
+        </div>
+        <button type="submit" class="btn primary full">Login</button>
+    </form>
+    <p class="muted center">Don't have an account? <a href="{{ url_for('register') }}">Create an account</a></p>
+</section>
+<script>
+    function togglePassword(inputId, eyeId) {
+        const input = document.getElementById(inputId);
+        const eye = document.getElementById(eyeId);
+        if (input.type === 'password') { input.type = 'text'; eye.textContent = 'Hide'; }
+        else { input.type = 'password'; eye.textContent = 'Show'; }
+    }
+</script>
+{% endblock %}

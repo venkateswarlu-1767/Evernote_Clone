@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}<header class="topbar">
+    <div>
+        <p class="eyebrow">FILES</p>
+        <h1>Attachments</h1>
+    </div>
+</header>
+<div class="list">{% for file in attachments %}<a class="list-row"
+        href="{{ url_for('download',attachment_id=file.id) }}">
+        <div><b>📎 {{ file.filename }}</b><small>Attached to {{ file.title }}</small></div><span>Download</span>
+    </a>{% else %}<p class="empty">No attachments uploaded.</p>{% endfor %}</div>{% endblock %}

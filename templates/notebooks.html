@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}<header class="topbar">
+    <div>
+        <p class="eyebrow">ORGANIZATION</p>
+        <h1>Notebooks</h1>
+    </div>
+</header>
+<form method="post" class="inline-form"><input name="name" placeholder="Notebook name" required><button
+        class="btn primary">Create notebook</button></form>
+<div class="list">{% for book in notebooks %}<div class="list-row">
+        <div><b>▣ {{ book.name }}</b><small>{{ book.total }} notes</small></div>
+        <form method="post" action="{{ url_for('rename_notebook',book_id=book.id) }}"><input name="name"
+                value="{{ book.name }}"><button class="btn">Rename</button></form>
+    </div>{% endfor %}</div>{% endblock %}

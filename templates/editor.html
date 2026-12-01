@@ -1,0 +1,45 @@
+{% extends "base.html" %}{% block title %}Note editor{% endblock %}{% block content %}
+<header class="topbar">
+        <div><a class="back" href="{{ url_for('dashboard') }}">← Back to notes</a>
+                <p class="eyebrow">NOTE EDITOR</p>
+                <h1>Edit note</h1>
+        </div><span id="save-status" class="save-status">Ready</span>
+</header>
+<form method="post" id="note-form" class="editor-card">
+        <input class="title-field" id="note-title" name="title" value="{{ note.title }}" placeholder="Untitled note">
+        <div class="toolbar"><button type="button" data-cmd="bold"><b>B</b></button><button type="button"
+                        data-cmd="italic"><i>I</i></button><button type="button"
+                        data-cmd="underline"><u>U</u></button><button type="button" data-cmd="insertUnorderedList">•
+                        List</button><button type="button" data-cmd="insertOrderedList">1. List</button><button
+                        type="button" data-cmd="formatBlock" data-value="h2">Heading</button><button type="button"
+                        data-cmd="formatBlock" data-value="blockquote">Quote</button></div>
+        <div id="editor" class="rich-editor" contenteditable="true" data-note-id="{{ note.id }}">{{ note.content|safe }}
+        </div><textarea hidden name="content" id="content-hidden"></textarea>
+        <div class="editor-grid">
+                <div><label>Notebook</label><select name="notebook_id">{% for book in notebooks %}<option
+                                        value="{{ book.id }}" {% if book.id==note.notebook_id %}selected{% endif %}>{{
+                                        book.name }}</option>{% endfor %}</select>
+                </div>
+                <div><label>Tags (comma separated)</label><input name="tags" value="{{ note.tags }}"
+                                placeholder="study, project, ideas"></div>
+        </div>
+        <div class="editor-actions"><button class="btn primary">Save note</button><a class="btn"
+                        href="{{ url_for('versions',note_id=note.id) }}">Version history</a></div>
+</form>
+<section class="editor-card extra-tools">
+        <form method="post" action="{{ url_for('set_reminder',note_id=note.id) }}"><label>Reminder</label><input
+                        type="datetime-local" name="reminder_at" value="{{ note.reminder_at or '' }}"><button
+                        class="btn">Save
+                        reminder</button></form>
+        <form method="post" enctype="multipart/form-data" action="{{ url_for('upload',note_id=note.id) }}"><label>Upload
+                        attachment</label><input type="file" name="file" required><button class="btn">Upload</button>
+        </form>
+        <form method="post" action="{{ url_for('share_note',note_id=note.id) }}"><label>Sharing</label><button
+                        class="btn">Create read-only share link</button></form>
+        <div><label>Attachments</label>{% for file in attachments %}<a class="attachment"
+                        href="{{ url_for('download',attachment_id=file.id) }}">📎 {{ file.filename }}</a>{% else
+                %}<small class="muted">No attachments</small>{% endfor %}</div>
+</section>
+{% endblock %}{% block scripts %}
+<script src="{{ url_for('static',filename='js/editor.js') }}"></script>
+<script src="{{ url_for('static',filename='js/autosave.js') }}"></script>{% endblock %}

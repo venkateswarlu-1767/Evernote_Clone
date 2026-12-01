@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}<header class="topbar">
+    <div>
+        <p class="eyebrow">ORGANIZATION</p>
+        <h1>Tags</h1>
+        <p class="muted">Tags currently used on your notes.</p>
+    </div>
+</header>
+<div class="tag-list">{% for tag in tags %}<a class="tag" href="{{ url_for('dashboard',q=tag) }}"># {{ tag }}</a>{% else
+    %}<p class="empty">No tags yet. Add comma-separated tags in a note.</p>{% endfor %}</div>{% endblock %}

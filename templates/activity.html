@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}<header class="topbar">
+    <div>
+        <p class="eyebrow">WORKSPACE</p>
+        <h1>Activity</h1>
+    </div>
+</header>
+<div class="list">{% for item in activities %}<div class="list-row">
+        <div><b>{{ item.action|default(item.title, true) }}</b><small>{{ item.detail|default(item.content,
+                true)|default('',true) }}</small></div><span class="muted">{{
+            item.created_at|default(item.saved_at,true) }}</span>
+    </div>{% else %}<p class="empty">No activity recorded yet.</p>{% endfor %}</div>{% endblock %}
